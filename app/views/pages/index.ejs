@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Matrículas</title>
+ 
+</head>
+<body>
+ 
+<div class="container">
+ 
+    <h1>Sistema de Cálculo de Bônus em Matrículas</h1>
+ 
+    <% if(erros && erros.length > 0) { %>
+        <div class="erro">
+            <ul>
+                <% erros.forEach(erro => { %>
+                    <li><%= erro.msg %></li>
+                <% }) %>
+            </ul>
+        </div>
+    <% } %>
+ 
+    <form action="/calcular" method="POST">
+ 
+        <label for="nome">Nome Completo</label>
+        <input
+            type="text"
+            id="nome"
+            name="nome"
+            placeholder="Digite seu nome completo"
+        >
+ 
+        <label for="cpf">CPF</label>
+        <input
+            type="text"
+            id="cpf"
+            name="cpf"
+            placeholder="Digite apenas os números"
+        >
+ 
+        <label for="valor">Valor da Matrícula (R$)</label>
+        <input
+            type="number"
+            step="0.01"
+            id="valor"
+            name="valor"
+            placeholder="Digite o valor"
+        >
+ 
+        <button type="submit">
+            Calcular Desconto
+        </button>
+ 
+    </form>
+ 
+</div>
+ 
+</body>
+</html>
